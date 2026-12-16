@@ -2192,8 +2192,55 @@ button{cursor:pointer}
 <style>
 /* ===== Lili's Gym: ajustes ===== */
 .tabbar .tab{flex:1}
-#sc-repo-rutinas .wk-nav{margin-top:4px}
-.gym-sec-title{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta-3);margin:22px 2px 10px}
+
+/* ---- Plan de la semana compacto (Hoy) ---- */
+#hoy-plan-panel{padding-bottom:14px}
+.wp-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%;background:none;border:none;padding:0;text-align:center;font-family:var(--sans)}
+.wp-d{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--crema-2);border:1px solid var(--linea);border-radius:12px;padding:7px 1px 8px;min-height:56px}
+.wp-d.cur{background:var(--verde-ll);border-color:var(--verde);box-shadow:0 0 0 1px var(--verde) inset}
+.wp-dl{font-size:10px;font-weight:800;color:var(--tinta-3);letter-spacing:.04em}
+.wp-d.cur .wp-dl{color:var(--verde-dd)}
+.wp-t{font-size:10px;font-weight:700;color:var(--verde-d);line-height:1.15}
+.wp-t.rest{color:var(--tinta-3);font-weight:600}
+.wp-empty{width:100%;background:var(--crema-2);border:1px dashed var(--linea-s);border-radius:14px;padding:12px;font-size:13px;color:var(--tinta-2);font-family:var(--sans)}
+.wp-empty b{color:var(--verde-d)}
+
+/* ---- Entreno libre (Hoy) ---- */
+.rt-libre-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:-4px 0 14px;padding:10px;background:none;border:none;font-size:12.5px;color:var(--tinta-2);font-family:var(--sans)}
+.rt-libre-link b{color:var(--verde-d)}
+.rt-libre-link svg{width:14px;height:14px;stroke:var(--verde-d);fill:none;stroke-width:2.2;stroke-linecap:round}
+
+/* ---- Fecha del entreno ---- */
+.rt-fecha{position:relative;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--linea);border-radius:var(--r-m);padding:11px 14px;margin-bottom:11px;box-shadow:var(--sombra)}
+.rt-fecha svg{width:17px;height:17px;stroke:var(--verde-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.rt-fecha-k{font-size:12px;color:var(--tinta-3);font-weight:600}
+.rt-fecha-v{flex:1;text-align:right;font-size:13.5px;font-weight:700;color:var(--tinta)}
+.rt-fecha-c{font-size:11.5px;font-weight:700;color:var(--verde-d);background:var(--verde-ll);border-radius:99px;padding:4px 10px}
+.rt-fecha input{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-appearance:none;appearance:none;border:none}
+
+/* ---- Tarjetas de rutina ---- */
+.rt2{position:relative;background:var(--panel);border:1px solid var(--linea);border-radius:var(--r-l);padding:16px 16px 14px;margin-bottom:11px;box-shadow:var(--sombra);cursor:pointer;transition:transform .1s}
+.rt2:active{transform:scale(.985)}
+.rt2.on{background:linear-gradient(135deg,var(--verde-ll) 0%,#E9EFE2 100%);border-color:var(--verde-l)}
+.rt2.arch{opacity:.75;box-shadow:none}
+.rt2-top{display:flex;align-items:center;gap:8px}
+.rt2-name{flex:1;font-family:var(--serif);font-size:18px;color:var(--tinta);line-height:1.2}
+.rt2-badge{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--verde);border-radius:99px;padding:4px 9px}
+.rt2-more{width:32px;height:32px;border-radius:50%;border:1px solid var(--linea);background:var(--crema-2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rt2.on .rt2-more{background:rgba(255,255,255,.7)}
+.rt2-more svg{width:16px;height:16px;fill:var(--tinta-2);stroke:none}
+.rt2-meta{font-size:12px;color:var(--tinta-2);margin-top:4px}
+.rt2-bar{height:7px;background:var(--crema-2);border-radius:99px;margin-top:12px;overflow:hidden}
+.rt2.on .rt2-bar{background:rgba(255,255,255,.75)}
+.rt2-fill{height:100%;background:var(--verde);border-radius:99px}
+.rt2-foot{font-size:11px;font-weight:700;color:var(--tinta-3);margin-top:6px}
+
+/* ---- Hoja de acciones de rutina ---- */
+.rtm-it{display:flex;align-items:center;gap:12px;width:100%;padding:14px 6px;background:none;border:none;border-bottom:1px solid var(--linea);font-size:15px;font-weight:600;color:var(--tinta);font-family:var(--sans);text-align:left}
+.rtm-it:last-child{border-bottom:none}
+.rtm-it svg{width:19px;height:19px;stroke:var(--verde-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rtm-it.danger{color:#A4564A}
+.rtm-it.danger svg{stroke:#A4564A}
 </style>
 </head>
 <body>
@@ -2222,6 +2269,14 @@ button{cursor:pointer}
     <!-- HOY -->
     <div class="screen on" id="sc-hoy">
       <div class="nook-title"><span class="nook-lili">Lili's </span><span class="nook-nook">Gym</span></div>
+      <div class="panel" id="hoy-plan-panel">
+        <div class="section-label">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Plan de la semana
+          <span class="opt" id="hoy-plan-range"></span>
+        </div>
+        <div id="wk-plan-body"></div>
+      </div>
       <div id="hoy-entreno-host"></div>
 
       <!-- GYM -->
@@ -2289,7 +2344,6 @@ button{cursor:pointer}
 
     <div class="screen" id="sc-repo-rutinas">
             <h1 class="bigtitle" style="margin-top:14px">Rutinas</h1>
-      <div class="gym-sec-title" style="margin-top:4px">Mis rutinas</div>
       <p class="panel-intro" style="margin:0 0 16px">Tus rutinas de gym. La activa es la que te propone el entreno de cada día.</p>
       <div id="rt-list"></div>
       <button class="add-line" id="rt-new" style="margin-top:4px">
@@ -2297,26 +2351,6 @@ button{cursor:pointer}
         Crear una rutina
       </button>
       <div id="rt-arch"></div>
-      <div style="height:22px"></div>
-      <!-- Navegador de semana -->
-      <div class="wk-nav">
-        <button class="wk-arrow" id="wk-prev"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <div class="wk-nav-center">
-          <div class="wk-range" id="wk-range">—</div>
-          <div class="wk-sub" id="wk-sub">esta semana</div>
-        </div>
-        <button class="wk-arrow" id="wk-next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-
-      <!-- Plan de la semana (intenciones, gym previsto, foco) -->
-      <div class="panel" id="wk-plan-panel">
-        <div class="section-label">
-          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Plan de la semana
-        </div>
-        <div id="wk-plan-body"></div>
-      </div>
-
     </div>
 
     <!-- EDITAR RUTINA -->
@@ -2648,6 +2682,16 @@ button{cursor:pointer}
   </div>
 
 
+  <!-- Hoja acciones de rutina -->
+  <div class="sheet-mask" id="rtmore-mask">
+    <div class="sheet">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head"><div class="sheet-title" id="rtmore-title">Rutina</div></div>
+      <div id="rtmore-body"></div>
+      <div class="cal-foot"><button class="btn btn-ghost" id="rtmore-close" style="flex:1">Cerrar</button></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 </div>
 
@@ -2726,13 +2770,13 @@ function shiftDay(delta){
   var d=parseKey(CURRENT); d.setDate(d.getDate()+delta);
   var nk=dateKey(d);
   if(parseKey(nk) > parseKey(TODAY)) return;
-  CURRENT=nk; renderDayNav(); rerenderActive();
+  CURRENT=nk; window._wkPlanEditing=false; window._wkPlanDraft=null; renderDayNav(); rerenderActive();
 }
-function gotoDay(k){ CURRENT=k; renderDayNav(); rerenderActive(); }
+function gotoDay(k){ CURRENT=k; window._wkPlanEditing=false; window._wkPlanDraft=null; renderDayNav(); rerenderActive(); }
 function rerenderActive(){
   if(document.getElementById('sc-hoy').classList.contains('on')) renderHoy();
   if(document.getElementById('sc-prog').classList.contains('on')) renderProgreso();
-  if(document.getElementById('sc-repo-rutinas').classList.contains('on')){ renderWkNav(); renderWkPlan(); renderRepoRutinas(); }
+  if(document.getElementById('sc-repo-rutinas').classList.contains('on')) renderRepoRutinas();
 }
 
 
@@ -3005,13 +3049,12 @@ function showScreen(id){
   for(var t=0;t<tabs.length;t++) tabs[t].classList.toggle('on', tabs[t].getAttribute('data-go')===marcar);
   if(id==='sc-prog') renderProgreso();
   if(id==='sc-hoy') renderHoy();
-  if(id==='sc-repo-rutinas'){ renderWkNav(); renderWkPlan(); renderRepoRutinas(); }
+  if(id==='sc-repo-rutinas') renderRepoRutinas();
 }
 var tabBtns=document.querySelectorAll('.tab');
 for(var ti=0;ti<tabBtns.length;ti++){
   tabBtns[ti].addEventListener('click',function(){
     var g=this.getAttribute('data-go');
-    if(g==='sc-repo-rutinas'){ WK_OFFSET=0; window._wkPlanEditing=false; window._wkPlanDraft=null; }
     showScreen(g);
   });
 }
@@ -3125,6 +3168,8 @@ function renderHoy(){
   setChips('gym-fgroup','fgroup',DAY.gym.fgroup);
   document.getElementById('in-otro').value=DAY.gym.otro||'';
   document.getElementById('in-weight').value=DAY.weight||'';
+  WK_OFFSET=Math.round((weekStartOfKey(CURRENT)-weekStart(0))/(7*86400000));
+  renderWkPlan();
   renderHoyEntreno();
 }
 function renderDia(){ renderHoy(); }
@@ -4198,43 +4243,12 @@ function escapeHtml(s){
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-
-function renderWkNav(){
-  var s=weekStart(WK_OFFSET), e=new Date(s); e.setDate(s.getDate()+6);
-  document.getElementById('wk-range').textContent =
-    s.getDate()+' '+MON_SHORT[s.getMonth()]+' – '+e.getDate()+' '+MON_SHORT[e.getMonth()];
-  document.getElementById('wk-sub').textContent =
-    WK_OFFSET===0?'esta semana':
-    WK_OFFSET===1?'próxima semana':
-    WK_OFFSET>1?'en '+WK_OFFSET+' semanas':
-    WK_OFFSET===-1?'semana pasada':Math.abs(WK_OFFSET)+' semanas atrás';
-  document.getElementById('wk-next').classList.toggle('disabled', WK_OFFSET>=4);
-}
-document.getElementById('wk-prev').addEventListener('click',function(){ window._wkPlanEditing=false; window._wkPlanDraft=null; WK_OFFSET--; renderWkNav(); renderWkPlan(); });
-document.getElementById('wk-next').addEventListener('click',function(){ if(WK_OFFSET<4){ window._wkPlanEditing=false; window._wkPlanDraft=null; WK_OFFSET++; renderWkNav(); renderWkPlan(); } });
-
-
 function renderWkPlan(){
   var body = document.getElementById('wk-plan-body');
   if(!body) return;
   var plan = getWkPlan();
-  var editing = window._wkPlanEditing === true || (!plan && WK_OFFSET >= 0);
-
-  if(!plan && !editing){
-    // Estado vacío: invitar a planear
-    body.innerHTML =
-      '<div class="wk-plan-empty">'+
-        '<div class="wk-plan-empty-t">'+(WK_OFFSET<0?'No planificaste esta semana.':'Aún sin plan para esta semana.')+'</div>'+
-        (WK_OFFSET>=0 ? '<button class="wk-plan-start" id="wk-plan-create">Crear plan</button>' : '')+
-      '</div>';
-    var btn = document.getElementById('wk-plan-create');
-    if(btn) btn.onclick = function(){
-      window._wkPlanEditing = true;
-      window._wkPlanDraft = {gym:[]};
-      renderWkPlan();
-    };
-    return;
-  }
+  var editing = window._wkPlanEditing === true;
+  if(!editing){ renderPlanStrip(plan); return; }
 
   if(editing){
     var draft = window._wkPlanDraft || plan || {gym:[]};
@@ -4291,6 +4305,7 @@ function renderWkPlan(){
       window._wkPlanDraft = null;
       if(typeof toast==='function') toast('Plan guardado');
       renderWkPlan();
+      renderHoyEntreno();
     };
     var cancelBtn = document.getElementById('wk-plan-cancel');
     if(cancelBtn) cancelBtn.onclick = function(){
@@ -4301,38 +4316,34 @@ function renderWkPlan(){
     return;
   }
 
-  // ---- VISTA RESUMEN ----
-  var rows = '';
-  if(plan.gymByDay && Object.keys(plan.gymByDay).length){
-    var dayLines = WKPLAN_DAYS_SHORT.map(function(d,di){
-      var arr=wkDayArr(plan.gymByDay[di]);
-      var labs=arr.length
-        ? arr.map(function(k){ var o=WKPLAN_GYM_OPTS.filter(function(x){return x.k===k;})[0]; return '<span class="pp-gymchip">'+(o?o.lab:k)+'</span>'; }).join('')
-        : '<span class="pp-gymchip" style="opacity:.5">Descanso</span>';
-      return '<div class="wk-plan-byday-sumrow"><span class="wk-plan-byday-sumd">'+d+'</span>'+labs+'</div>';
-    }).filter(Boolean).join('');
-    if(dayLines){
-      rows += '<div class="wk-plan-summary-row"><div class="wk-plan-summary-k">Deporte</div><div class="wk-plan-summary-v" style="text-align:left;display:block">'+dayLines+'</div></div>';
-    }
-  } else if(plan.gym && plan.gym.length){
-    // compatibilidad con planes antiguos
-    var chips = plan.gym.map(function(k){
-      var o = WKPLAN_GYM_OPTS.filter(function(x){return x.k===k;})[0];
-      return '<span class="pp-gymchip">'+(o?o.lab:k)+'</span>';
-    }).join('');
-    rows += '<div class="wk-plan-summary-row"><div class="wk-plan-summary-k">Deporte</div><div class="wk-plan-summary-v gym">'+chips+'</div></div>';
+}
+
+
+var WP_SHORT={cycling:'Cycling',cardio:'Cardio','fuerza-sup':'F. sup',
+  'fuerza-inf':'F. inf',full:'Full',otro:'Otro'};
+function renderPlanStrip(plan){
+  var body=document.getElementById('wk-plan-body'); if(!body) return;
+  var s=weekStart(WK_OFFSET), e=new Date(s); e.setDate(s.getDate()+6);
+  document.getElementById('hoy-plan-range').textContent=s.getDate()+' '+MON_SHORT[s.getMonth()]+' – '+e.getDate()+' '+MON_SHORT[e.getMonth()];
+  var dates=weekDates(WK_OFFSET), LET=['L','M','X','J','V','S','D'];
+  var hay=!!(plan && plan.gymByDay && Object.keys(plan.gymByDay).length);
+  if(!hay){
+    body.innerHTML='<button class="wp-empty" id="wp-open">Sin plan esta semana · <b>Crear plan</b></button>';
+  } else {
+    body.innerHTML='<button class="wp-strip" id="wp-open">'+dates.map(function(dk,i){
+      var arr=wkDayArr(plan.gymByDay[i]);
+      var t=arr.length ? arr.map(function(k){ return '<span class="wp-t">'+escapeHtml(WP_SHORT[k]||planKeyLabel(k))+'</span>'; }).join('')
+                       : '<span class="wp-t rest">Desc.</span>';
+      return '<span class="wp-d'+(dk===CURRENT?' cur':'')+'"><span class="wp-dl">'+LET[i]+'</span>'+t+'</span>';
+    }).join('')+'</button>';
   }
-  if(!rows){
-    rows = '<div class="wk-plan-empty-t" style="margin:0">Plan vacío.</div>';
-  }
-  body.innerHTML = '<div class="wk-plan-summary">'+rows+'</div>'+
-    '<button class="wk-plan-edit-btn" id="wk-plan-edit">editar plan</button>';
-  document.getElementById('wk-plan-edit').onclick=function(){
-    window._wkPlanEditing = true;
-    window._wkPlanDraft = JSON.parse(JSON.stringify(plan));
+  document.getElementById('wp-open').onclick=function(){
+    window._wkPlanEditing=true;
+    window._wkPlanDraft = plan ? JSON.parse(JSON.stringify(plan)) : {gym:[]};
     renderWkPlan();
   };
 }
+
 
 /* ---- Semana calendario del plan ---- */
 function rtPlanWeekForToday(rt){
@@ -4804,8 +4815,9 @@ function rtBindHoyCard(host, from){
 function renderHoyEntreno(){
   var host=document.getElementById('hoy-entreno-host');
   if(!host) return;
-  host.innerHTML=rtWeekAskHTML()+rtHoyCardHTML();
+  host.innerHTML=rtWeekAskHTML()+rtHoyCardHTML()+rtLibreLinkHTML();
   rtBindHoyCard(host,'sc-hoy');
+  var _lb=document.getElementById('rt-libre-go'); if(_lb) _lb.addEventListener('click', rtStartLibre);
   host.querySelectorAll('[data-wkask]').forEach(function(b){
     b.addEventListener('click',function(){
       var rt=rtActive(); if(!rt) return;
@@ -5075,6 +5087,8 @@ function renderEntreno(){
       '<div class="rt-eh-name">'+escapeHtml(label)+(s.editing?' <span class=\"rt-done-pill\">Editando</span>':(s.done?' <span class=\"rt-done-pill\">Hecho</span>':''))+'</div></div>';
   }
 
+  html+=rtFechaHTML(s);
+
   // Timer de descanso
   html+='<div class="rt-timer-bar"><div id="rt-timer-disp" class="rt-timer-disp">00:00</div>'+
     '<div class="rt-timer-lbl">Timer de descanso</div>'+
@@ -5090,6 +5104,7 @@ function renderEntreno(){
       '<button class="rt-big-btn" id="rt-finish">'+(s.done?'Desmarcar':'Marcar hecha')+'</button></div></div>';
     body.innerHTML=html;
     rtBindEntreno(s);
+    rtBindFecha(s);
     return;
   }
 
@@ -5121,6 +5136,7 @@ function renderEntreno(){
 
   body.innerHTML=html;
   rtBindEntreno(s);
+  rtBindFecha(s);
 }
 
 function rtCircuitHTML(ex,i){
@@ -5693,76 +5709,133 @@ function rtSyncDayGym(s){
 /* =========================================================
    REPOSITORIO DE RUTINAS
 ========================================================= */
+/* ---- lista de rutinas: tarjeta limpia + acciones en "⋯" ---- */
+function rtProgreso(r){
+  var hechos=0, total=0, semana=-1;
+  r.weeks.forEach(function(wk,wi){
+    wk.days.forEach(function(_,di){
+      total++;
+      if(rtDayDone(r.id,wi,di)) hechos++;
+      else if(semana<0) semana=wi;
+    });
+  });
+  return {hechos:hechos, total:total, semana:semana};
+}
+function rtCardHTML(r, activa){
+  var p=rtProgreso(r);
+  var dias=r.weeks.length? r.weeks[0].days.length : 0;
+  var pct=p.total? Math.round(p.hechos/p.total*100) : 0;
+  var meta;
+  if(r.archived) meta=r.weeks.length+' semana'+(r.weeks.length===1?'':'s')+' · archivada';
+  else if(p.total && p.semana<0) meta='Completada ✓';
+  else meta='Semana '+(p.semana+1)+' de '+r.weeks.length+' · '+dias+' día'+(dias===1?'':'s')+' por semana';
+  return '<div class="rt2'+(activa?' on':'')+(r.archived?' arch':'')+'" data-rt-open="'+r.id+'">'+
+    '<div class="rt2-top">'+
+      '<div class="rt2-name">'+escapeHtml(r.name)+'</div>'+
+      (activa?'<span class="rt2-badge">Activa</span>':'')+
+      '<button class="rt2-more" data-rt-more="'+r.id+'" aria-label="Más opciones">'+
+        '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>'+
+    '</div>'+
+    '<div class="rt2-meta">'+escapeHtml(meta)+'</div>'+
+    (r.archived?'':
+    '<div class="rt2-bar"><div class="rt2-fill" style="width:'+pct+'%"></div></div>'+
+    '<div class="rt2-foot">'+p.hechos+' de '+p.total+' entrenos</div>')+
+  '</div>';
+}
 function renderRepoRutinas(){
   var list=rtAll(), act=rtActiveId();
   var activas=list.filter(function(r){return !r.archived;});
   var arch=list.filter(function(r){return r.archived;});
+  // la activa siempre arriba
+  activas.sort(function(a,b){ return (a.id===act?0:1)-(b.id===act?0:1); });
   var wrap=document.getElementById('rt-list');
   if(!activas.length){
     wrap.innerHTML='<div class="rt-empty">Aún no tienes ninguna rutina.<br>Crea una y la tendrás lista cada día.</div>';
   } else {
-    wrap.innerHTML=activas.map(function(r){
-      var dias=r.weeks.length? r.weeks[0].days.length : 0;
-      var hechos=0, total=0;
-      r.weeks.forEach(function(wk,wi){ wk.days.forEach(function(_,di){ total++; if(rtDayDone(r.id,wi,di)) hechos++; }); });
-      return '<div class="rt-card'+(r.id===act?' on':'')+'">'+
-        '<div class="rt-card-top"><div><div class="rt-name">'+escapeHtml(r.name)+'</div>'+
-        '<div class="rt-meta">'+r.weeks.length+' semana'+(r.weeks.length===1?'':'s')+' · '+dias+' día'+(dias===1?'':'s')+' por semana · '+hechos+'/'+total+' hechos</div></div>'+
-        (r.id===act? '<button class="rt-mini" data-rt-deact="'+r.id+'" style="background:var(--verde-ll);color:var(--verde-dd);border-color:var(--verde-l)">✓ Activa — desactivar</button>' : '<button class="rt-mini" data-rt-act="'+r.id+'">Activar</button>')+
-        '</div>'+
-        '<div class="rt-acts">'+
-          '<button class="rt-mini" data-rt-edit="'+r.id+'"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/></svg>Editar</button>'+
-          '<button class="rt-mini" data-rt-dup="'+r.id+'"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Duplicar</button>'+
-          '<button class="rt-mini" data-rt-reset="'+r.id+'"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Reiniciar</button>'+
-          '<button class="rt-mini" data-rt-arch="'+r.id+'"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/></svg>Archivar</button>'+
-          '<button class="rt-mini danger" data-rt-del="'+r.id+'"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14"/></svg>Borrar</button>'+
-        '</div></div>';
-    }).join('');
+    wrap.innerHTML=activas.map(function(r){ return rtCardHTML(r, r.id===act); }).join('');
   }
   var aw=document.getElementById('rt-arch');
-  aw.innerHTML = arch.length ? ('<div class="rt-lab">Archivadas</div>'+arch.map(function(r){
-    return '<div class="rt-card"><div class="rt-card-top"><div><div class="rt-name">'+escapeHtml(r.name)+'</div>'+
-      '<div class="rt-meta">'+r.weeks.length+' semanas</div></div></div>'+
-      '<div class="rt-acts"><button class="rt-mini" data-rt-unarch="'+r.id+'">Recuperar</button>'+
-      '<button class="rt-mini danger" data-rt-del="'+r.id+'">Borrar</button></div></div>';
-  }).join('')) : '';
+  aw.innerHTML = arch.length ? ('<div class="rt-lab">Archivadas</div>'+arch.map(function(r){ return rtCardHTML(r,false); }).join('')) : '';
 
-  function each(attr, fn){
-    document.querySelectorAll('[data-'+attr+']').forEach(function(b){
-      b.addEventListener('click',function(){ fn(this.getAttribute('data-'+attr)); });
+  document.querySelectorAll('[data-rt-open]').forEach(function(c){
+    c.addEventListener('click',function(e){
+      if(e.target.closest('[data-rt-more]')) return;
+      rtOpenEdit(this.getAttribute('data-rt-open'));
     });
+  });
+  document.querySelectorAll('[data-rt-more]').forEach(function(b){
+    b.addEventListener('click',function(e){ e.stopPropagation(); rtOpenMore(this.getAttribute('data-rt-more')); });
+  });
+}
+
+var RTM_IC={
+  act:'<path d="M5 12l5 5L20 7"/>',
+  deact:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  edit:'<path d="M4 20h4l10-10-4-4L4 16z"/>',
+  dup:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+  reset:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/>',
+  arch:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/>',
+  unarch:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M12 17v-6M9.5 13.5L12 11l2.5 2.5"/>',
+  del:'<path d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14"/>'
+};
+function rtOpenMore(id){
+  var r=rtById(id); if(!r) return;
+  var activa = rtActiveId()===id && !r.archived;
+  var ops=[];
+  if(!r.archived){
+    ops.push(activa ? {k:'deact', l:'Desactivar'} : {k:'act', l:'Hacer activa'});
+    ops.push({k:'edit', l:'Editar'});
+    ops.push({k:'dup', l:'Duplicar'});
+    ops.push({k:'reset', l:'Reiniciar progreso'});
+    ops.push({k:'arch', l:'Archivar'});
+  } else {
+    ops.push({k:'unarch', l:'Recuperar'});
   }
-  each('rt-act', function(id){ rtSetActive(id); renderRepoRutinas(); toast('Rutina activa'); });
-  each('rt-deact', function(id){ store.del('rtactive',''); renderRepoRutinas(); toast('Rutina desactivada'); });
-  each('rt-edit', function(id){ rtOpenEdit(id); });
-  each('rt-dup', function(id){
-    var r=rtById(id); if(!r) return;
+  ops.push({k:'del', l:'Borrar', danger:true});
+  document.getElementById('rtmore-title').textContent=r.name;
+  document.getElementById('rtmore-body').innerHTML=ops.map(function(o){
+    return '<button class="rtm-it'+(o.danger?' danger':'')+'" data-rtm="'+o.k+'"><svg viewBox="0 0 24 24">'+RTM_IC[o.k]+'</svg>'+o.l+'</button>';
+  }).join('');
+  document.querySelectorAll('[data-rtm]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=this.getAttribute('data-rtm');
+      closeSheet('rtmore-mask');
+      rtMoreAction(k, id);
+    });
+  });
+  openSheet('rtmore-mask');
+}
+function rtMoreAction(k, id){
+  var r=rtById(id); if(!r) return;
+  if(k==='act'){ rtSetActive(id); renderRepoRutinas(); toast('Rutina activa'); }
+  else if(k==='deact'){ store.del('rtactive',''); renderRepoRutinas(); toast('Rutina desactivada'); }
+  else if(k==='edit'){ rtOpenEdit(id); }
+  else if(k==='dup'){
     var copia=JSON.parse(JSON.stringify(r));
     copia.id='rt_'+Date.now(); copia.name=r.name+' (copia)'; copia.archived=false;
     rtSaveOne(copia); renderRepoRutinas(); toast('Rutina duplicada');
-  });
-  each('rt-reset', function(id){
+  }
+  else if(k==='reset'){
     confirmSheet('Reiniciar progreso','Los días vuelven a estar por hacer. Tus marcas y PBs no se tocan.','Reiniciar',function(){
-      var r=rtById(id); if(!r) return;
       r.weeks.forEach(function(wk,wi){ wk.days.forEach(function(_,di){ store.del('rtdone', rtDoneKey(r.id,wi,di)); }); });
       renderRepoRutinas(); toast('Rutina reiniciada');
     });
-  });
-  each('rt-arch', function(id){
-    var r=rtById(id); if(!r) return; r.archived=true; rtSaveOne(r);
+  }
+  else if(k==='arch'){
+    r.archived=true; rtSaveOne(r);
     if(rtActiveId()===id) store.set('rtactive','',null);
     renderRepoRutinas();
-  });
-  each('rt-unarch', function(id){
-    var r=rtById(id); if(!r) return; r.archived=false; rtSaveOne(r); renderRepoRutinas();
-  });
-  each('rt-del', function(id){
+  }
+  else if(k==='unarch'){ r.archived=false; rtSaveOne(r); renderRepoRutinas(); }
+  else if(k==='del'){
     confirmSheet('Borrar rutina','Desaparece la rutina. Tus marcas y PBs se quedan donde están.','Borrar',function(){
-      rtSaveAll(rtAll().filter(function(r){return r.id!==id;}));
+      rtSaveAll(rtAll().filter(function(x){return x.id!==id;}));
       renderRepoRutinas(); toast('Rutina borrada');
     });
-  });
+  }
 }
+document.getElementById('rtmore-close').addEventListener('click',function(){ closeSheet('rtmore-mask'); });
+document.getElementById('rtmore-mask').addEventListener('click',function(e){ if(e.target===this) closeSheet('rtmore-mask'); });
 
 /* ---- crear rutina ---- */
 document.getElementById('rt-new').addEventListener('click',function(){
@@ -6259,6 +6332,60 @@ document.getElementById('rt-ent-back').addEventListener('click',function(){
 });
 
 
+
+/* =========================================================
+   ENTRENO LIBRE — un entreno que no es de ninguna rutina.
+   No toca la cola: el siguiente día de la rutina sigue esperando.
+========================================================= */
+function rtLibreLinkHTML(){
+  var cur=rtSess(CURRENT);
+  if(cur && cur.libre) return '';                                  // ya hay uno libre este día
+  if(cur && cur.done && rtSessValida(cur)) return '';              // ya hay un entreno hecho este día
+  return '<button class="rt-libre-link" id="rt-libre-go">'+
+    '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'+
+    '¿Hoy haces otra cosa? <b>Entreno libre</b></button>';
+}
+function rtStartLibre(){
+  var cur=rtSess(CURRENT);
+  // si habías empezado el día de la rutina, se aparca tal cual
+  if(cur && rtSessValida(cur) && rtSessTieneDatos(cur)) rtStash(cur);
+  var s=rtBuildSess(null,0,0);
+  rtSaveSess(CURRENT, s);
+  rtOpenSess('sc-hoy');
+}
+
+/* =========================================================
+   FECHA DEL ENTRENO — para apuntar uno que hiciste otro día
+   Se puede cambiar mientras el entreno no esté terminado.
+========================================================= */
+function rtFechaHTML(s){
+  if(s.done) return '';
+  var d=parseKey(CURRENT);
+  var tx=humanLabel(CURRENT)+', '+d.getDate()+' '+MON_SHORT[d.getMonth()];
+  return '<label class="rt-fecha">'+
+    '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>'+
+    '<span class="rt-fecha-k">Fecha del entreno</span>'+
+    '<span class="rt-fecha-v">'+escapeHtml(tx)+'</span>'+
+    '<span class="rt-fecha-c">cambiar</span>'+
+    '<input type="date" id="rt-fecha-in" max="'+TODAY+'" value="'+CURRENT+'">'+
+  '</label>';
+}
+function rtBindFecha(s){
+  var inp=document.getElementById('rt-fecha-in'); if(!inp) return;
+  inp.addEventListener('change',function(){ rtMoverFecha(s, this.value); });
+}
+function rtMoverFecha(s, nk){
+  if(!nk || nk===CURRENT) return;
+  if(parseKey(nk)>parseKey(TODAY)){ toast('No puede ser un día futuro'); renderEntreno(); return; }
+  var ya=rtSess(nk);
+  if(ya && rtSessTieneDatos(ya) && rtSessValida(ya)){ toast('El '+humanDate(nk)+' ya tiene un entreno'); renderEntreno(); return; }
+  store.del('sess', CURRENT);
+  CURRENT=nk;
+  rtSaveSess(CURRENT, s);
+  renderDayNav(); loadDay();
+  renderEntreno();
+  toast('Entreno pasado al '+humanDate(nk));
+}
 
 function migrarTiposDeporte(){
   try{
